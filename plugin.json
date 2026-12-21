@@ -1,0 +1,24 @@
+{
+  "name": "dgs-governance-plugin",
+  "display_name": "DGS Governance",
+  "version": "1.0.0",
+  "description": "Reusable document governance workflow for Codex, Claude Code, and Google Antigravity",
+  "targets": [
+    "codex",
+    "claude-code",
+    "antigravity"
+  ],
+  "components": {
+    "skill": "skills/dgs-governance/SKILL.md",
+    "templates": "templates/",
+    "integration_docs": "docs/integration/",
+    "mcp": "mcp/",
+    "cli": "cli/"
+  },
+  "privacy": {
+    "ships_private_project_data": false,
+    "ships_local_global_agents": false,
+    "ships_credentials": false
+  }
+}
+

@@ -1,0 +1,33 @@
+project: example-project
+registry_version: 1
+
+documents:
+  - path: AGENTS.md
+    kind: governance
+    authority: project_rules
+    status: active
+
+  - path: PRD.md
+    kind: product
+    authority: product_requirements
+    status: active
+    version: 1.0
+
+  - path: docs/architecture/
+    kind: architecture
+    authority: architecture_baseline
+    status: active
+    version: 1.0
+
+  - path: DESIGN.md
+    kind: design
+    authority: design_system
+    status: active
+    version: 1.0
+
+  - path: docs/development.md
+    kind: engineering
+    authority: development_rules
+    status: active
+    version: 1.0
+

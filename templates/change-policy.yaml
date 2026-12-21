@@ -1,0 +1,34 @@
+automatic:
+  - bug_fix
+  - test_evidence
+  - issue_status
+  - session_brief
+  - development_log
+
+draft_then_apply:
+  - new_feature
+  - user_flow_change
+  - data_field_change
+  - component_contract_change
+  - task_state_change
+
+owner_confirmation:
+  - product_positioning
+  - core_architecture
+  - permission_expansion
+  - privacy_boundary_change
+  - external_service
+  - cost_change
+  - capability_removal
+  - major_visual_direction
+
+context_rules:
+  stale_revision_blocks_edit: true
+  stale_revision_blocks_commit: true
+  required_acknowledgement: true
+
+archive_rules:
+  remove_from_active_documents: true
+  preserve_history: true
+  archive_path: docs/archive/
+
