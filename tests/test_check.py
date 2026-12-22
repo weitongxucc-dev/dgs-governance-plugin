@@ -2,7 +2,7 @@ import json
 import unittest
 from pathlib import Path
 
-from cli.check import check
+from cli.check import check, check_v2, verify_test_assertions_preserved
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -83,3 +83,44 @@ class GovernanceTests(unittest.TestCase):
         del self.current["domains"]["global"]
         with self.assertRaises(ValueError):
             self.report()
+
+    def test_v2_blocks_rc1_counterexample_undated_and_unapproved_core_ui(self):
+        self.m["changes"] = ["core_ui"]
+        self.m["experience"].update(
+            related_pages="首页",
+            legacy_routes="保留原入口",
+            accessibility="读屏",
+        )
+        self.m["design"] = {
+            "audience": "普通用户",
+            "host": "桌面端",
+            "benchmarks": "无日期旧截图",
+            "components": "标准按钮",
+            "prototype": "原型 v1",
+            "accepted": "样板确认",
+            "implementation": "实现尚未获授权",
+        }
+        report = check_v2(self.current, self.m, reference_date="2026-12-22")
+        self.assertFalse(report["declarations_complete"])
+        codes = {v["code"] for v in report["structured_violations"]}
+        self.assertIn("core_ui_benchmarks_unstructured_or_insufficient", codes)
+        self.assertIn("core_ui_missing_implementation_approval", codes)
+
+    def test_v2_blocks_rc1_counterexample_paused_and_blind_retry(self):
+        self.m["runtime_state"] = {
+            "pause_state": {"paused": True, "resume_approval_id": None},
+            "operation_receipts": {
+                "op_1": {"status": "pending_unknown", "attempted_retry": True, "reported_success": True}
+            },
+        }
+        report = check_v2(self.current, self.m, reference_date="2026-12-22")
+        self.assertFalse(report["declarations_complete"])
+        codes = {v["code"] for v in report["structured_violations"]}
+        self.assertIn("paused_task_auto_resume_blocked", codes)
+        self.assertIn("unverified_operation_blind_retry_or_fake_success", codes)
+
+    def test_v2_anti_fake_fix_assertion_preservation(self):
+        before = "def test_x(self):\n    self.assertEqual(1, 1)\n"
+        removed = "def test_x(self):\n    pass\n"
+        self.assertFalse(verify_test_assertions_preserved(before, removed)["preserved"])
+

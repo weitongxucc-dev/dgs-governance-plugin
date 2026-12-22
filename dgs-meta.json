@@ -1,0 +1,27 @@
+{
+  "name": "dgs-governance-plugin",
+  "display_name": "DGS Governance",
+  "version": "2.0.0-rc.2",
+  "targets": [
+    "claude-code",
+    "codex",
+    "antigravity"
+  ],
+  "components": {
+    "core": "dgs/",
+    "cli": "cli/dgs.py",
+    "checker": "cli/check.py",
+    "skill": "skills/dgs-governance/SKILL.md",
+    "rules": "rules/AGENTS.md",
+    "hooks": "hooks.json",
+    "templates": "templates/",
+    "framework": "docs/framework-v2.md",
+    "integration_docs": "docs/integration/",
+    "mcp": "mcp/"
+  },
+  "privacy": {
+    "ships_private_project_data": false,
+    "ships_local_global_agents": false,
+    "ships_credentials": false
+  }
+}

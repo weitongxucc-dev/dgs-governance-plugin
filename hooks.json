@@ -1,0 +1,42 @@
+{
+  "dgs-governance": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 -B \"${PLUGIN_ROOT:-.}/cli/dgs.py\" hook antigravity session-start",
+        "timeout": 15
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"${PLUGIN_ROOT:-.}/cli/dgs.py\" hook antigravity pre-edit",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B \"${PLUGIN_ROOT:-.}/cli/dgs.py\" hook antigravity post-edit",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 -B \"${PLUGIN_ROOT:-.}/cli/dgs.py\" hook antigravity stop",
+        "timeout": 15
+      }
+    ]
+  }
+}
