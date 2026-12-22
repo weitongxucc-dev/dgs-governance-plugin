@@ -1,0 +1,43 @@
+{
+  "task": "demo-import",
+  "thread": "import-worker",
+  "changes": [
+    "automation",
+    "permission"
+  ],
+  "scope": [
+    "architecture"
+  ],
+  "read": {
+    "global": "1",
+    "product": "1",
+    "architecture": "1",
+    "ui": "2",
+    "data": "1"
+  },
+  "summary": "接收已选来源的新内容，整理为用户可修改的草稿。",
+  "ack": {
+    "documents": "演示版来源设置 §2、草稿列表 §3",
+    "retired": "取消后直接写入的旧做法已失效",
+    "adjustment": "改为只生成草稿，提交前核对当前授权。",
+    "verification": "取消后重开，并模拟上次操作迟到。"
+  },
+  "experience": {
+    "entry": "资料页 → 自动整理，默认关闭。",
+    "result": "草稿列表查看来源、修改或删除。",
+    "recovery": "离线保留已有草稿，恢复后先核实上次结果。",
+    "evidence": "合成演练 E01，覆盖关闭、重开和迟到结果，未做真机验证。",
+    "access": "用户选定来源，仅处理授权范围内的新内容。",
+    "denied": "拒绝后仍可手动整理，撤回后停止读取。",
+    "cancel": "进度旁可停止，不写入半成品。",
+    "resume": "重开显示最后确认状态，丢弃已取消请求的迟到结果。",
+    "states": "无内容提示选择来源，有内容时显示处理进展和草稿位置。"
+  },
+  "product": {
+    "goal": "减少重复整理，用户始终决定是否提交。",
+    "adjacent": "不同来源的摘录也可以先生成草稿。",
+    "counterexample": "来源不明或已撤回的内容不自动纳入。",
+    "source": "只读取已选来源，以来源编号和版本去重；无法取得时提供手动入口。"
+  },
+  "evidence": "合成案例 E01，仅演示检查器，未验证宿主。"
+}

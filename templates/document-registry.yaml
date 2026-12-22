@@ -1,5 +1,14 @@
 project: example-project
-registry_version: 1
+registry_version: 2
+
+# 示例。采用前定位项目现行章节，每项职责只有一个权威来源。
+domains:
+  global: [project_rules]
+  product: [product_requirements]
+  ui: [design_system, page_transitions]
+  data: [data_and_access]
+  architecture: [architecture_baseline]
+  engineering: [development_rules]
 
 documents:
   - path: AGENTS.md
@@ -11,23 +20,29 @@ documents:
     kind: product
     authority: product_requirements
     status: active
-    version: 1.0
 
   - path: docs/architecture/
     kind: architecture
     authority: architecture_baseline
     status: active
-    version: 1.0
 
   - path: DESIGN.md
     kind: design
     authority: design_system
     status: active
-    version: 1.0
+
+  - path: docs/architecture/data-and-access.md
+    kind: data
+    authority: data_and_access
+    status: proposed
+
+  - path: docs/design/interaction-flows.md
+    kind: flow
+    authority: page_transitions
+    status: proposed
 
   - path: docs/development.md
     kind: engineering
     authority: development_rules
     status: active
-    version: 1.0
 

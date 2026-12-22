@@ -1,0 +1,11 @@
+{
+  "revision": "demo-02",
+  "domains": {
+    "global": "1",
+    "product": "1",
+    "architecture": "1",
+    "ui": "2",
+    "data": "1",
+    "engineering": "1"
+  }
+}

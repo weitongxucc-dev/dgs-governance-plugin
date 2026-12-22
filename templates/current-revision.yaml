@@ -1,13 +1,21 @@
-revision: 2026-12-18.01
-published_at: 2026-12-18T00:00:00+08:00
-commit: replace-with-governance-commit
-source: origin/main
-status: active
-
-changed_documents: []
-affected_issues: []
-
-required_reads:
-  - docs/governance/session-brief.md
-  - docs/governance/document-registry.yaml
+{
+  "revision": null,
+  "domains": {
+    "global": null,
+    "product": null,
+    "architecture": null,
+    "ui": null,
+    "data": null,
+    "engineering": null
+  },
+  "published_at": null,
+  "source": null,
+  "status": "proposed",
+  "changed_documents": [],
+  "affected_issues": [],
+  "required_reads": [
+    "docs/governance/session-brief.md",
+    "docs/governance/document-registry.yaml"
+  ]
+}
 

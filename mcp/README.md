@@ -1,6 +1,6 @@
 # DGS MCP Server
 
-本目录定义 DGS MCP Server 的接口约定。
+本目录定义尚未实现的 DGS MCP Server 接口草案。宿主需要独立的消息通道或下次工作前核验版本。
 
 ## Resources
 

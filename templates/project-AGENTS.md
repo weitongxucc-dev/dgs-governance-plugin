@@ -15,13 +15,17 @@
 
 ## 文件权限
 
-主控统一修改 PRD.md、DESIGN.md、AGENTS.md、docs/architecture/ 和 docs/governance/。
+主控在授权范围内统一修改 PRD.md、DESIGN.md、AGENTS.md、docs/architecture/ 和 docs/governance/。
 
 子线程修改自己的业务代码和测试，通过变更清单报告产品、架构、权限和设计影响。
 
 ## 版本同步
 
-治理版本落后时进入 context_stale。重新读取最新文档并确认后才能继续修改代码。
+任务依赖的领域过期时，暂停相关工作，重读并说明失效规则、调整与验收。无关领域照常。
+
+## 产品与体验
+
+实现前从治理入口找到体验检查单。后台能力也要明确来源、用户入口、权限、关联页面、失败与取消、结果去向和原入口处理。项目特有的视觉决定留在设计权威中。
 
 ## 代码质量
 
@@ -29,5 +33,5 @@
 
 ## 任务收口
 
-提交代码前运行治理检查，并提交 docs/governance/manifests/<task-id>.yaml。
+提交前按项目可用工具检查，向主控交付变更清单。使用试验检查器时采用 docs/governance/manifests/<task-id>.json。
 

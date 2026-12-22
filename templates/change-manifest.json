@@ -1,0 +1,60 @@
+{
+  "task": "",
+  "thread": "",
+  "changes": [],
+  "scope": [],
+  "read": {
+    "global": "",
+    "product": "",
+    "architecture": "",
+    "ui": "",
+    "data": "",
+    "engineering": ""
+  },
+  "summary": "",
+  "ack": {
+    "documents": "",
+    "retired": "",
+    "adjustment": "",
+    "verification": ""
+  },
+  "experience": {
+    "entry": "",
+    "result": "",
+    "recovery": "",
+    "evidence": "",
+    "access": "",
+    "denied": "",
+    "cancel": "",
+    "resume": "",
+    "states": "",
+    "related_pages": "",
+    "legacy_routes": "",
+    "accessibility": "",
+    "destination": "",
+    "cost": "",
+    "confirmation": ""
+  },
+  "product": {
+    "goal": "",
+    "adjacent": "",
+    "counterexample": "",
+    "source": ""
+  },
+  "evidence": "",
+  "unchanged_behavior": "",
+  "design": {
+    "audience": "",
+    "host": "",
+    "benchmarks": "",
+    "components": "",
+    "prototype": "",
+    "accepted": "",
+    "implementation": ""
+  },
+  "files": [],
+  "issues": [],
+  "risks": [],
+  "unverified": [],
+  "status": "proposed"
+}

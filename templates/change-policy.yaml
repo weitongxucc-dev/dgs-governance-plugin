@@ -23,9 +23,11 @@ owner_confirmation:
   - major_visual_direction
 
 context_rules:
-  stale_revision_blocks_edit: true
-  stale_revision_blocks_commit: true
-  required_acknowledgement: true
+  compare: task_domains_plus_global
+  block_related_work_on_stale_domain: true
+  require_ack_after_semantic_change: true
+  formatting_invalidates_context: false
+  grants_write_permission: false
 
 archive_rules:
   remove_from_active_documents: true

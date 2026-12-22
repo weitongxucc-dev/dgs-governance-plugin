@@ -1,5 +1,3 @@
-@~/.codex/RTK.md
-
 # 全局 Agent 工作规则
 
 ## 通用底线
@@ -14,7 +12,9 @@
 
 ## Skill 路由
 
-- 需求模糊或产品方向变化时使用 grill-me。
+评审只读，小修直接验证。工具缺失时人工完成相同步骤。技能不会扩大权限。
+
+- 需求模糊或产品方向变化时使用 grill-me。确认过的需求不重复提问。
 - 核心页面或快速演进交互时使用 product-design-research。
 - 项目权威、多线程、worktree 和文档写入时使用 project-authority-harness。
 - 前端结构、组件、响应式和可访问性按需使用 modern-web-guidance。
@@ -28,7 +28,7 @@ docs/governance/current-revision.yaml
 docs/governance/session-brief.md
 docs/governance/document-registry.yaml
 
-完整流程见 docs/governance/README.md。
+完整流程见 docs/governance/README.md。主控按影响选读关联章节，写入前核实真实权限。旧入口退役要查引用，同一缺陷要横查同类页面。
 
 ## 跨项目产品与 Agent 原则
 
@@ -37,6 +37,8 @@ docs/governance/document-registry.yaml
 - 未验证的设备、接口、权限、离线能力和外部服务不得宣称已支持。
 - Agent 项目中，模型负责语义判断和计划调整，运行时负责权限、工具边界和结果核对。
 - 影响产品、架构、界面、权限、数据模型或禁止项的变化必须经过文档治理。
-- 子线程使用同一治理版本，版本变化后重新读取最新文档。
+- 主控按授权更新受影响权威章节，发版本、失效项和文档指针。相关线程重读并说明计划与验收变化。
+- 后台能力也要交代用户如何发现、停止、改错与取回结果。普通界面和读屏用日常语言。清晰图标少复述，风险和去向必须明确。
+- 核心体验先读共享经验库、联网核对当期标杆和组件、走查可点样板。样板确认与正式实现授权分别核对，缺当期依据时先报告并等受影响界面获准。
 - 任务结束时记录文档影响、失效规则、未完成和未验证事项。
 

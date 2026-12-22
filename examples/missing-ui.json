@@ -1,0 +1,33 @@
+{
+  "task": "demo-import",
+  "thread": "import-worker",
+  "changes": [
+    "automation",
+    "permission"
+  ],
+  "scope": [
+    "architecture"
+  ],
+  "read": {
+    "global": "1",
+    "product": "1",
+    "architecture": "1",
+    "ui": "1",
+    "data": "1"
+  },
+  "summary": "接收已选来源的新内容，整理为用户可修改的草稿。",
+  "ack": {
+    "documents": "演示版来源设置 §2、草稿列表 §3",
+    "retired": "取消后直接写入的旧做法已失效",
+    "adjustment": "改为只生成草稿，提交前核对当前授权。",
+    "verification": "取消后重开，并模拟上次操作迟到。"
+  },
+  "experience": {},
+  "product": {
+    "goal": "减少重复整理，用户始终决定是否提交。",
+    "adjacent": "不同来源的摘录也可以先生成草稿。",
+    "counterexample": "来源不明或已撤回的内容不自动纳入。",
+    "source": "只读取已选来源，以来源编号和版本去重；无法取得时提供手动入口。"
+  },
+  "evidence": "合成案例 E01，仅演示检查器，未验证宿主。"
+}
